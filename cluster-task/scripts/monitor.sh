@@ -142,7 +142,7 @@ while true; do
     NOW=$(date +%s)
   else
     rc=$?
-    if [ "$DEADLINE" -gt 0 ] && [ "$NOW" -ge "$DEADLINE" ]; then FINAL_STATUS="timeout"; fi
+    if budget_expired; then FINAL_STATUS="timeout"; fi
     exit "$rc"
   fi
   budget_start_from_pods
